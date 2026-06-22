@@ -1,0 +1,692 @@
+/* ==========================================================================
+   LA QUINCAILLERIE - BRAND SYSTEM COMPREHENSIVE ARCHITECTURE
+   ========================================================================== */
+
+/* 1. BRAND CORE BASICS & CONFIGURATION */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 0 !important; /* Forces sharp luxury geometric bounds */
+}
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #faf9f6; /* Soft premium off-white canvas */
+    color: #111111;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 2. TOP BANNER STRIP */
+.announcement-bar {
+    background-color: #111111;
+    color: #ffffff;
+    text-align: center;
+    padding: 8px 20px;
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    position: relative;
+    z-index: 300;
+}
+
+/* 3. DYNAMIC TRANSITION HEADER CAPSULE */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 60px;
+    position: fixed; 
+    top: 32px; /* Hangs precisely below top notification strip */
+    left: 0;
+    width: 100%;
+    z-index: 250;
+    color: #ffffff; 
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Glass backdrop update triggered via scroll activity mapping */
+.main-header.scrolled {
+    top: 0;
+    padding: 15px 60px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #111111;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+}
+
+/* State changes when active side overlay pushes forward */
+.main-header.menu-active {
+    color: #111111 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border-bottom-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Structural Center alignment stack */
+.header-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+.main-header .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 1.65rem;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease;
+    position: relative;
+    left: 3.5px; /* Visual alignment compensation for right letter spacing */
+}
+.main-header .logo:hover {
+    opacity: 0.6;
+}
+
+.header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+/* 4. HOVER DROPDOWN GEOMETRY */
+.desktop-nav {
+    display: flex;
+    gap: 35px;
+    position: relative;
+}
+.nav-item-dropdown {
+    position: relative;
+}
+.nav-link {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    opacity: 0.85;
+    padding-bottom: 8px;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+}
+.nav-link:hover {
+    opacity: 1;
+}
+
+/* Floating drop menus tracking */
+.dropdown-panel {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 25px 30px;
+    display: flex;
+    gap: 40px;
+    min-width: 360px;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    z-index: 400;
+}
+.dropdown-panel.single-col {
+    flex-direction: column;
+    gap: 12px;
+    min-width: 220px;
+}
+.nav-item-dropdown:hover .dropdown-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(2px);
+}
+.main-header.scrolled .dropdown-panel {
+    background: #ffffff;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Interior Columns of dropdowns */
+.dropdown-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 140px;
+    text-align: left;
+}
+.dropdown-column h4 {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #888888;
+    font-weight: 500;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    padding-bottom: 4px;
+}
+.dropdown-panel a {
+    font-size: 0.75rem;
+    color: #444444;
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+    text-transform: none;
+    font-weight: 400;
+}
+.dropdown-panel a:hover {
+    color: #111111;
+    transform: translateX(2px);
+}
+
+/* Minimal Vector Icon Control Buttons */
+.icon-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.icon-btn:hover {
+    opacity: 0.5;
+    transform: translateY(-0.5px);
+}
+
+/* Fine-Stroke Hamburger Triggers */
+.menu-trigger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 20px;
+    height: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0;
+    color: inherit;
+    position: relative;
+}
+.menu-trigger span {
+    display: block;
+    width: 100%;
+    height: 1.2px;
+    background-color: currentColor;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), top 0.35s ease, bottom 0.35s ease;
+    position: absolute;
+}
+.menu-trigger span:first-child { top: 0; }
+.menu-trigger span:last-child { bottom: 0; width: 75%; right: 0; }
+
+.main-header.menu-active .menu-trigger span:first-child {
+    transform: rotate(45deg);
+    top: 4.5px;
+}
+.main-header.menu-active .menu-trigger span:last-child {
+    transform: rotate(-45deg);
+    bottom: 4.5px;
+    width: 100%;
+}
+
+.cart-btn { position: relative; }
+.cart-dot {
+    position: absolute;
+    top: 3px;
+    right: 2px;
+    width: 4px;
+    height: 4px;
+    background-color: currentColor;
+    border-radius: 50% !important;
+}
+
+/* 5. FULL DRAWN PANEL OVERLAYS */
+.nav-overlay {
+    position: fixed;
+    top: 0;
+    left: -100%; 
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    z-index: 200;
+    display: flex;
+    transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-overlay.is-open { left: 0; }
+
+.nav-content {
+    width: 42%;
+    height: 100%;
+    background: #ffffff;
+    padding: 160px 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.main-nav-links { list-style: none; }
+.main-nav-links li { margin-bottom: 30px; }
+.main-nav-links a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #111111;
+    transition: opacity 0.25s;
+}
+.main-nav-links a:hover { opacity: 0.4; }
+
+.menu-footer-links {
+    list-style: none;
+    border-top: 1px solid #eeeeee;
+    padding-top: 35px;
+}
+.menu-footer-links li { margin-bottom: 14px; }
+.menu-footer-links a {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #777777;
+    transition: color 0.2s;
+}
+.menu-footer-links a:hover { color: #111111; }
+
+.nav-image-panel {
+    width: 58%;
+    height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1000');
+    background-size: cover;
+    background-position: center;
+}
+
+/* 6. EDITORIAL LANDING SCENERY */
+.hero-section {
+    height: 95vh;
+    background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    padding-left: 10%;
+}
+.hero-container {
+    max-width: 700px;
+    color: #ffffff;
+}
+.hero-container h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.4rem;
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+.hero-container p {
+    font-size: 0.95rem;
+    margin-bottom: 40px;
+    opacity: 0.85;
+    letter-spacing: 0.8px;
+    font-weight: 300;
+    line-height: 1.6;
+}
+.btn-primary {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #111111;
+    padding: 18px 40px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+.btn-primary:hover {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+/* 7. REVENUE DEFIER TRUST RIBBONS */
+.feature-bar {
+    background-color: #ffffff;
+    color: #111111;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 40px 0;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+.feature-item p {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    font-weight: 500;
+    color: #444444;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 60px;
+    letter-spacing: 1px;
+}
+
+/* 8. EXPERIMENTAL MATERIAL SELECTION GRIDS */
+.finitions-section { padding: 100px 60px 50px; }
+.finitions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+.finition-card {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: #eaeaea;
+}
+.finition-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.finition-card:hover img { transform: scale(1.06); }
+.finition-label {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+/* 9. SIGNATURE BOUTIQUE PRODUCT REGIONS */
+.product-grid-section { padding: 60px 60px 100px; }
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 30px;
+    row-gap: 50px;
+}
+.product-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin-bottom: 20px;
+    background-color: #f5f5f5;
+}
+.product-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.product-card:hover img { transform: scale(1.03); }
+
+.product-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.product-card:hover .product-card-overlay { opacity: 1; }
+
+.btn-secondary {
+    background-color: #111111;
+    color: #ffffff;
+    padding: 14px 28px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    transition: opacity 0.2s;
+}
+.btn-secondary:hover { opacity: 0.9; }
+
+.product-title {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    margin-bottom: 6px;
+    color: #222222;
+}
+.product-price { font-size: 0.82rem; color: #666666; font-weight: 300; }
+.product-price span { font-weight: 500; color: #111111; }
+
+/* 10. EDITORIAL SPLIT STORIES LAYOUT */
+.editorial-split-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+.editorial-row {
+    display: flex;
+    width: 100%;
+    min-height: 65vh;
+}
+.editorial-row.reverse {
+    flex-direction: row-reverse;
+}
+.editorial-image-block {
+    width: 50%;
+    position: relative;
+    background-color: #eaeaea;
+}
+.editorial-image-block img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.editorial-text-block {
+    width: 50%;
+    padding: 8% 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #ffffff;
+}
+.editorial-text-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+.editorial-text-block p {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #555555;
+    margin-bottom: 30px;
+    letter-spacing: 0.3px;
+}
+.btn-text-link {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    font-weight: 500;
+    text-transform: uppercase;
+    border-bottom: 1px solid #111111;
+    padding-bottom: 4px;
+    align-self: flex-start;
+    transition: opacity 0.2s ease;
+}
+.btn-text-link:hover {
+    opacity: 0.5;
+}
+
+/* 11. WORLD DESIGN SIGNATURE LOGO SHOWCASE */
+.designers-showcase {
+    padding: 100px 60px;
+    background-color: #faf9f6;
+    text-align: center;
+}
+.designers-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+    align-items: center;
+}
+.designer-logo-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    font-weight: 300;
+    text-transform: uppercase;
+    color: #888888;
+    padding: 20px 0;
+    transition: color 0.3s ease;
+    cursor: default;
+}
+.designer-logo-item:hover {
+    color: #111111;
+}
+
+/* 12. HEAVY DEEP REED FOOTER BLOCKS */
+.main-footer {
+    background-color: #111111;
+    color: #ffffff;
+    padding: 90px 80px 40px;
+    font-weight: 300;
+}
+.footer-upper {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 60px;
+    margin-bottom: 40px;
+}
+.footer-brand-column h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+.footer-brand-column p {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: #999999;
+    max-width: 320px;
+    margin-bottom: 25px;
+}
+.footer-column h4 {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    font-weight: 500;
+    color: #ffffff;
+}
+.footer-column ul {
+    list-style: none;
+}
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+.footer-column ul a {
+    font-size: 0.78rem;
+    color: #999999;
+    transition: color 0.2s ease;
+}
+.footer-column ul a:hover {
+    color: #ffffff;
+}
+
+.newsletter-form {
+    display: flex;
+    margin-top: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 6px;
+    max-width: 280px;
+}
+.newsletter-form input {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 0.8rem;
+    width: 100%;
+    outline: none;
+    font-family: inherit;
+}
+.newsletter-form input::placeholder {
+    color: #666666;
+}
+.newsletter-form button {
+    background: none;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.footer-lower {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    color: #555555;
+    letter-spacing: 0.5px;
+}
+.footer-legal-links a {
+    margin-left: 20px;
+    transition: color 0.2s;
+}
+.footer-legal-links a:hover {
+    color: #999999;
+}
+
+/* ==========================================================================
+   13. RESPONSIBILITY BOUNDS BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .main-header, .main-header.scrolled { padding-left: 30px; padding-right: 30px; }
+    .finitions-section, .product-grid-section, .designers-showcase, .main-footer { padding-left: 30px; padding-right: 30px; }
+}
+@media (max-width: 1024px) {
+    .desktop-nav { display: none; } /* Dropdowns are cleanly tucked into slide drawer on smaller display ratios */
+    .products-grid, .finitions-grid { grid-template-columns: repeat(2, 1fr); }
+    .editorial-row, .editorial-row.reverse { flex-direction: column; }
+    .editorial-image-block, .editorial-text-block { width: 100%; padding: 40px 20px; }
+    .designers-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-upper { grid-template-columns: 1fr; gap: 40px; }
+    .footer-lower { flex-direction: column; gap: 15px; text-align: center; }
+    .hero-container h1 { font-size: 2.5rem; }
+    .nav-content { width: 100%; padding-left: 40px; padding-right: 40px; } 
+    .nav-image-panel { display: none; }
+}

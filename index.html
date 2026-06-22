@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Quincaillerie Mock Preview - Complete Premium Platform Layout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* 1. CORE RESETS & CONFIGURATION */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0 !important;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9f6; /* Soft premium off-white */
+            color: #111111;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 2. MINIMAL ANNOUNCEMENT BAR */
+        .announcement-bar {
+            background-color: #111111;
+            color: #ffffff;
+            text-align: center;
+            padding: 8px 20px;
+            font-size: 0.68rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+            position: relative;
+            z-index: 300;
+        }
+
+        /* 3. FLOATING DYNAMIC HEADER SYSTEM */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 60px;
+            position: fixed; 
+            top: 32px;      /* Drops below announcement bar */
+            left: 0;
+            width: 100%;
+            z-index: 250;
+            color: #ffffff; 
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        /* Dynamic backdrop skin triggered via scroll */
+        .main-header.scrolled {
+            top: 0;
+            padding: 15px 60px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: #111111;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+        }
+        
+        /* State override when full panel side menu is visible */
+        .main-header.menu-active {
+            color: #111111 !important;
+            background: transparent !important;
+            backdrop-filter: none !important;
+            border-bottom-color: transparent !important;
+            box-shadow: none !important;
+        }
+        
+        /* Branding & Navigation Center Stack */
+        .header-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .main-header .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-size: 1.65rem;
+            letter-spacing: 7px;
+            text-transform: uppercase;
+            transition: opacity 0.3s ease;
+            position: relative;
+            left: 3.5px; /* Optically center letter tracking */
+        }
+        .main-header .logo:hover {
+            opacity: 0.6;
+        }
+        
+        .header-left, .header-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        /* DESKTOP DROPDOWN ARCHITECTURE */
+        .desktop-nav {
+            display: flex;
+            gap: 35px;
+            position: relative;
+        }
+        .nav-item-dropdown {
+            position: relative;
+        }
+        .nav-link {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
+            opacity: 0.85;
+            padding-bottom: 8px;
+            transition: opacity 0.2s ease;
+            cursor: pointer;
+        }
+        .nav-link:hover {
+            opacity: 1;
+        }
+
+        /* Hidden panels sliding smoothly into place on hover */
+        .dropdown-panel {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 25px 30px;
+            display: flex;
+            gap: 40px;
+            min-width: 360px;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+            z-index: 400;
+        }
+        .dropdown-panel.single-col {
+            flex-direction: column;
+            gap: 12px;
+            min-width: 220px;
+        }
+        .nav-item-dropdown:hover .dropdown-panel {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(2px);
+        }
+        .main-header.scrolled .dropdown-panel {
+            background: #ffffff;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Content inside dropdown columns */
+        .dropdown-column {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 140px;
+            text-align: left;
+        }
+        .dropdown-column h4 {
+            font-size: 0.65rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #888888;
+            font-weight: 500;
+            margin-bottom: 4px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            padding-bottom: 4px;
+        }
+        .dropdown-panel a {
+            font-size: 0.75rem;
+            color: #444444;
+            transition: color 0.2s ease, transform 0.2s ease;
+            display: inline-block;
+            text-transform: none;
+            font-weight: 400;
+        }
+        .dropdown-panel a:hover {
+            color: #111111;
+            transform: translateX(2px);
+        }
+
+        /* Ultra-fine Vector Icons styling */
+        .icon-btn {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .icon-btn:hover {
+            opacity: 0.5;
+            transform: translateY(-0.5px);
+        }
+
+        /* Asymmetric Luxury Hamburger Icon */
+        .menu-trigger {
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 20px;
+            height: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0;
+            color: inherit;
+            position: relative;
+        }
+        .menu-trigger span {
+            display: block;
+            width: 100%;
+            height: 1.2px;
+            background-color: currentColor;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), top 0.35s ease, bottom 0.35s ease;
+            position: absolute;
+        }
+        .menu-trigger span:first-child { top: 0; }
+        .menu-trigger span:last-child { bottom: 0; width: 75%; right: 0; }
+        
+        /* Dynamic transition into close button lines */
+        .main-header.menu-active .menu-trigger span:first-child {
+            transform: rotate(45deg);
+            top: 4.5px;
+        }
+        .main-header.menu-active .menu-trigger span:last-child {
+            transform: rotate(-45deg);
+            bottom: 4.5px;
+            width: 100%;
+        }
+
+        /* Notification Badge elements */
+        .cart-btn { position: relative; }
+        .cart-dot {
+            position: absolute;
+            top: 3px;
+            right: 2px;
+            width: 4px;
+            height: 4px;
+            background-color: currentColor;
+            border-radius: 50% !important;
+        }
+
+        /* 4. OVERLAY INTERFACE NAVIGATION DRIVER */
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: -100%; 
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            z-index: 200;
+            display: flex;
+            transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-overlay.is-open { left: 0; }
+        
+        .nav-content {
+            width: 42%;
+            height: 100%;
+            background: #ffffff;
+            padding: 160px 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .main-nav-links { list-style: none; }
+        .main-nav-links li { margin-bottom: 30px; }
+        .main-nav-links a {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #111111;
+            transition: opacity 0.25s;
+        }
+        .main-nav-links a:hover { opacity: 0.4; }
+        
+        .menu-footer-links {
+            list-style: none;
+            border-top: 1px solid #eeeeee;
+            padding-top: 35px;
+        }
+        .menu-footer-links li { margin-bottom: 14px; }
+        .menu-footer-links a {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #777777;
+            transition: color 0.2s;
+        }
+        .menu-footer-links a:hover { color: #111111; }
+        
+        .nav-image-panel {
+            width: 58%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 5. HERO SCENERY PRESENTATION MAP */
+        .hero-section {
+            height: 95vh;
+            background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            padding-left: 10%;
+        }
+        .hero-container {
+            max-width: 700px;
+            color: #ffffff;
+        }
+        .hero-container h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.4rem;
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+        .hero-container p {
+            font-size: 0.95rem;
+            margin-bottom: 40px;
+            opacity: 0.85;
+            letter-spacing: 0.8px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        .btn-primary {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #111111;
+            padding: 18px 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #111111;
+            color: #ffffff;
+        }
+
+        /* 6. VALUE METRICS BAR */
+        .feature-bar {
+            background-color: #ffffff;
+            color: #111111;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .feature-item p {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            font-weight: 500;
+            color: #444444;
+        }
+
+        /* STRUCTURAL TITLES */
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: 1px;
+        }
+
+        /* 7. GRID FINITIONS LAYOUTS */
+        .finitions-section { padding: 100px 60px 50px; }
+        .finitions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .finition-card {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            background-color: #eaeaea;
+        }
+        .finition-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .finition-card:hover img { transform: scale(1.06); }
+        .finition-label {
+            position: absolute;
+            bottom: 35px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        /* 8. PRODUCT PORTAL HOVER GRID */
+        .product-grid-section { padding: 60px 60px 100px; }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            column-gap: 30px;
+            row-gap: 50px;
+        }
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background-color: #f5f5f5;
+        }
+        .product-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover img { transform: scale(1.03); }
+        
+        .product-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .product-card:hover .product-card-overlay { opacity: 1; }
+        
+        .btn-secondary {
+            background-color: #111111;
+            color: #ffffff;
+            padding: 14px 28px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            transition: opacity 0.2s;
+        }
+        .btn-secondary:hover { opacity: 0.9; }
+        
+        .product-title {
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 1.2px;
+            margin-bottom: 6px;
+            color: #222222;
+        }
+        .product-price { font-size: 0.82rem; color: #666666; font-weight: 300; }
+        .product-price span { font-weight: 500; color: #111111; }
+
+        /* 9. NEW ADDITION: EDITORIAL DIALOGUE SPLITS */
+        .editorial-split-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+        }
+        .editorial-row {
+            display: flex;
+            width: 100%;
+            min-height: 65vh;
+        }
+        .editorial-row.reverse {
+            flex-direction: row-reverse;
+        }
+        .editorial-image-block {
+            width: 50%;
+            position: relative;
+            background-color: #eaeaea;
+        }
+        .editorial-image-block img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .editorial-text-block {
+            width: 50%;
+            padding: 8% 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #ffffff;
+        }
+        .editorial-text-block h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        .editorial-text-block p {
+            font-size: 0.88rem;
+            font-weight: 300;
+            line-height: 1.7;
+            color: #555555;
+            margin-bottom: 30px;
+            letter-spacing: 0.3px;
+        }
+        .btn-text-link {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            font-weight: 500;
+            text-transform: uppercase;
+            border-bottom: 1px solid #111111;
+            padding-bottom: 4px;
+            align-self: flex-start;
+            transition: opacity 0.2s ease;
+        }
+        .btn-text-link:hover {
+            opacity: 0.5;
+        }
+
+        /* 10. NEW ADDITION: ARCHITECTURAL DESIGNERS / BRANDS SHOWCASE */
+        .designers-showcase {
+            padding: 100px 60px;
+            background-color: #faf9f6;
+            text-align: center;
+        }
+        .designers-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+            align-items: center;
+        }
+        .designer-logo-item {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            font-weight: 300;
+            text-transform: uppercase;
+            color: #888888;
+            padding: 20px 0;
+            transition: color 0.3s ease;
+            cursor: default;
+        }
+        .designer-logo-item:hover {
+            color: #111111;
+        }
+
+        /* 11. NEW ADDITION: EDITORIAL RICH MULTI-COLUMN FOOTER */
+        .main-footer {
+            background-color: #111111;
+            color: #ffffff;
+            padding: 90px 80px 40px;
+            font-weight: 300;
+        }
+        .footer-upper {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 60px;
+            margin-bottom: 40px;
+        }
+        .footer-brand-column h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+        .footer-brand-column p {
+            font-size: 0.8rem;
+            line-height: 1.7;
+            color: #999999;
+            max-width: 320px;
+            margin-bottom: 25px;
+        }
+        .footer-column h4 {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        .footer-column ul a {
+            font-size: 0.78rem;
+            color: #999999;
+            transition: color 0.2s ease;
+        }
+        .footer-column ul a:hover {
+            color: #ffffff;
+        }
+        
+        /* Newsletter Field Elements */
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 6px;
+            max-width: 280px;
+        }
+        .newsletter-form input {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 0.8rem;
+            width: 100%;
+            outline: none;
+            font-family: inherit;
+        }
+        .newsletter-form input::placeholder {
+            color: #666666;
+        }
+        .newsletter-form button {
+            background: none;
+            border: none;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .footer-lower {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.7rem;
+            color: #555555;
+            letter-spacing: 0.5px;
+        }
+        .footer-legal-links a {
+            margin-left: 20px;
+            transition: color 0.2s;
+        }
+        .footer-legal-links a:hover {
+            color: #999999;
+        }
+
+        /* RESPONSIVE LAYOUT CONSTRAINTS */
+        @media (max-width: 1200px) {
+            .main-header, .main-header.scrolled { padding-left: 30px; padding-right: 30px; }
+            .finitions-section, .product-grid-section, .designers-showcase, .main-footer { padding-left: 30px; padding-right: 30px; }
+        }
+        @media (max-width: 1024px) {
+            .desktop-nav { display: none; }
+            .products-grid, .finitions-grid { grid-template-columns: repeat(2, 1fr); }
+            .editorial-row, .editorial-row.reverse { flex-direction: column; }
+            .editorial-image-block, .editorial-text-block { width: 100%; padding: 40px 20px; }
+            .designers-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-upper { grid-template-columns: 1fr; gap: 40px; }
+            .footer-lower { flex-direction: column; gap: 15px; text-align: center; }
+            .hero-container h1 { font-size: 2.5rem; }
+            .nav-content { width: 100%; padding-left: 40px; padding-right: 40px; } 
+            .nav-image-panel { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ANNOUNCEMENT LINE -->
+    <div class="announcement-bar">
+        Livraison gratuite à partir de 200€ d'achats
+    </div>
+
+    <!-- TOGGLE OVERLAY INTERFACE DRAWER -->
+    <div class="nav-overlay" id="menuOverlay">
+        <div class="nav-content">
+            <ul class="main-nav-links">
+                <li><a href="#">Poignées de Portes</a></li>
+                <li><a href="#">Poignées de Meubles</a></li>
+                <li><a href="#">Poignées de Cuisine</a></li>
+                <li><a href="#">Accessoires Salle de Bains</a></li>
+                <li><a href="#">Patères Murales</a></li>
+                <li><a href="#">Inspirations</a></li>
+            </ul>
+            <ul class="menu-footer-links">
+                <li><a href="#">Nos Boutiques Parisiennes</a></li>
+                <li><a href="#">Espace Professionnels</a></li>
+                <li><a href="#">Contactez l'Équipe</a></li>
+            </ul>
+        </div>
+        <div class="nav-image-panel"></div>
+    </div>
+
+    <!-- DYNAMIC SCROLLING HEADER WITH ACCURATE STROKES (1.2px) & INTEGRATED DROPDOWNS -->
+    <header class="main-header" id="headerContainer">
+        <div class="header-left">
+            <button class="menu-trigger" id="hamburgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+            </button>
+            <button class="icon-btn" aria-label="Recherche">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+        </div>
+        
+        <!-- Branding Identity & Hover Dropdown Clusters -->
+        <div class="header-center">
+            <a href="#" class="logo">La Quincaillerie</a>
+            
+            <nav class="desktop-nav">
+                <div class="nav-item-dropdown">
+                    <a class="nav-link">Poignées</a>
+                    <div class="dropdown-panel">
+                        <div class="dropdown-column">
+                            <h4>Portes</h4>
+                            <a href="#">Poignées d'Intérieur</a>
+                            <a href="#">Poignées de Face</a>
+                            <a href="#">Boutons de Rosace</a>
+                        </div>
+                        <div class="dropdown-column">
+                            <h4>Meubles</h4>
+                            <a href="#">Boutons de Tiroir</a>
+                            <a href="#">Poignées Profils</a>
+                            <a href="#">Entrées de Clé</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item-dropdown">
+                    <a class="nav-link">Finitions</a>
+                    <div class="dropdown-panel single-col">
+                        <a href="#">Laiton Poli &amp; Brossé</a>
+                        <a href="#">Bronze Médaille</a>
+                        <a href="#">Acier Noir Mat</a>
+                        <a href="#">Bois Précieux</a>
+                    </div>
+                </div>
+
+                <a href="#" class="nav-link">Inspirations</a>
+            </nav>
+        </div>
+        
+        <div class="header-right">
+            <button class="icon-btn" aria-label="Compte">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </button>
+            <button class="icon-btn cart-btn" aria-label="Panier">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <span class="cart-dot"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- EDITORIAL PRESENTATION VIEWPORT -->
+    <section class="hero-section">
+        <div class="hero-overlay">
+            <div class="hero-container">
+                <h1>Détails architecturaux et quincaillerie haut de gamme.</h1>
+                <p>Objets singuliers, poignées de caractère et finitions précieuses triées sur le volet pour vos projets d'intérieurs d'exception.</p>
+                <a href="#" class="btn-primary">EXPLORER LES COLLECTIONS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUE METRICS BAR -->
+    <section class="feature-bar">
+        <div class="feature-item"><p>PARIS BOUTIQUES • RUE DU BAC &amp; BD RASPAIL</p></div>
+        <div class="feature-item"><p>LIVRAISON INTERNATIONALE PREMIUM</p></div>
+        <div class="feature-item"><p>SUPPORT TECHNIQUE EXPERT ARCHITECTES</p></div>
+    </section>
+
+    <!-- LES FINITIONS MATERIALITY SECTION -->
+    <section class="finitions-section">
+        <h2 class="section-title">Les Matières Exclusives</h2>
+        <div class="finitions-grid">
+            <div class="finition-card">
+                <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=400" alt="Bois">
+                <div class="finition-label">BOIS PRECIEUX</div>
+            </div>
+            <div class="finition-card">
+                <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?q=80&w=400" alt="Noir">
+                <div class="finition-label">BRONZE MÉDAILLE</div>
+            </div>
+            <div class="finition-card">
+                <img src="https://images.unsplash.com/photo-1522441815192-d9f04eb0615c?q=80&w=400" alt="Argenté">
+                <div class="finition-label">ACIER BROSSÉ</div>
+            </div>
+            <div class="finition-card">
+                <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?q=80&w=400" alt="Doré">
+                <div class="finition-label">LAITON POLI</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIGNATURE PRODUCTS SECTION -->
+    <section class="product-grid-section">
+        <h2 class="section-title">Pièces Signatures</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=500" alt="Product">
+                    <div class="product-card-overlay"><span class="btn-secondary">CONFIGURER</span></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">POIGNÉE BETH — NOYER MASSIF</h3>
+                    <p class="product-price">À partir de <span>19,30 €</span></p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=500" alt="Product">
+                    <div class="product-card-overlay"><span class="btn-secondary">CONFIGURER</span></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">BOUTON ROMA — LAITON BOURGOGNE</h3>
+                    <p class="product-price">À partir de <span>67,90 €</span></p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=500" alt="Product">
+                    <div class="product-card-overlay"><span class="btn-secondary">CONFIGURER</span></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">PATÈRE MINIMA — NOIR GRAPHITE</h3>
+                    <p class="product-price">À partir de <span>24,00 €</span></p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=500" alt="Product">
+                    <div class="product-card-overlay"><span class="btn-secondary">CONFIGURER</span></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">BASES BAIN — CHROME MIROIR</h3>
+                    <p class="product-price">À partir de <span>89,50 €</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: EDITORIAL SPLIT STORIES -->
+    <section class="editorial-split-container">
+        <!-- Story Row 1 -->
+        <div class="editorial-row">
+            <div class="editorial-image-block">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800" alt="Showroom Paris">
+            </div>
+            <div class="editorial-text-block">
+                <h3>Nos Boutiques Parisiennes</h3>
+                <p>Venez découvrir l'ensemble de nos collections au cœur de nos showrooms historiques. Nos conseillers vous guident à travers des milliers de références et de finitions uniques pour magnifier vos projets de rénovation.</p>
+                <a href="#" class="btn-text-link">Prendre Rendez-vous</a>
+            </div>
+        </div>
+        <!-- Story Row 2 -->
+        <div class="editorial-row reverse">
+            <div class="editorial-image-block">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800" alt="Architect Services">
+            </div>
+            <div class="editorial-text-block">
+                <h3>L'Espace Professionnels</h3>
+                <p>Architectes, décorateurs d'intérieur et maîtres d'œuvre : bénéficiez d'un accompagnement technique personnalisé, de tarifs exclusifs et d'un accès privilégié à nos banques de fichiers 3D pour toutes vos intégrations.</p>
+                <a href="#" class="btn-text-link">Créer un Compte Pro</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: DESIGNER BRAND PARTNERS SHOWCASE -->
+    <section class="designers-showcase">
+        <h2 class="section-title">Les Grandes Signatures</h2>
+        <div class="designers-grid">
+            <div class="designer-logo-item">Olivari</div>
+            <div class="designer-logo-item">Formani</div>
+            <div class="designer-logo-item">Buster + Punch</div>
+            <div class="designer-logo-item">Dnd Martinelli</div>
+            <div class="designer-logo-item">Maison Verloigne</div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: COMPREHENSIVE EDITORIAL FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-upper">
+            <div class="footer-brand-column">
+                <h3>La Quincaillerie</h3>
+                <p>Maison de confiance à Paris depuis plusieurs décennies, alliant exigence fonctionnelle et quête esthétique intemporelle.</p>
+                <h4>Inscriptions aux actualités</h4>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Votre adresse email">
+                    <button type="submit">OK</button>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Collections</h4>
+                <ul>
+                    <li><a href="#">Poignées de Portes</a></li>
+                    <li><a href="#">Poignées de Meubles</a></li>
+                    <li><a href="#">Boutons de Cuisine</a></li>
+                    <li><a href="#">Salle de Bains</a></li>
+                    <li><a href="#">Nouveautés</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Livraison &amp; Retours</a></li>
+                    <li><a href="#">Suivi de commande</a></li>
+                    <li><a href="#">Espace Professionnels</a></li>
+                    <li><a href="#">Conseils de pose</a></li>
+                    <li><a href="#">Demande de Devis</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>La Maison</h4>
+                <ul>
+                    <li><a href="#">Nos Boutiques</a></li>
+                    <li><a href="#">Histoire &amp; Savoir-faire</a></li>
+                    <li><a href="#">Notre Catalogue</a></li>
+                    <li><a href="#">Contactez-nous</a></li>
+                    <li><a href="#">Recrutement</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-lower">
+            <div class="footer-copyright">
+                &copy; 2026 La Quincaillerie. Tous droits réservés.
+            </div>
+            <div class="footer-legal-links">
+                <a href="#">Mentions Légales</a>
+                <a href="#">CGV / CGU</a>
+                <a href="#">Confidentialité</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- APP ACTIONS MANAGER SCRIPT -->
+    <script>
+        const overlay = document.getElementById('menuOverlay');
+        const header = document.getElementById('headerContainer');
+        const openBtn = document.getElementById('hamburgerBtn');
+
+        // Toggle full screen navigational drawer state handles
+        openBtn.addEventListener('click', () => {
+            overlay.classList.toggle('is-open');
+            header.classList.toggle('menu-active');
+        });
+
+        // Interface scroll layout state management
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
